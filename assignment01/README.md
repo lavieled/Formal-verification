@@ -6,8 +6,17 @@ Write SVA properties for a traffic-light controller (`traffic_light.v`) and bind
 
 ## What we implemented
 
-- **P1** — At least one of car or pedestrian light is red each cycle (example solution).
-- **P2–P12** — Not yet implemented (`// EDIT HERE` placeholders remain).
+| Property | Behavior |
+|----------|----------|
+| P1 | At least one light is red each cycle |
+| P2–P4 | Car light state transitions: RED→RED/GREEN, GREEN→YELLOW/GREEN, YELLOW→RED/YELLOW |
+| P5 | Car light is always a valid color (RED, GREEN, or YELLOW) |
+| P6 | Pedestrian light is RED or GREEN |
+| P7–P8 | Mutual exclusion: pedestrian GREEN ⇒ car RED; car GREEN ⇒ pedestrian RED |
+| P9–P10 | Same-cycle handoff: light turns green only if the other was red last cycle |
+| P11–P12 | Liveness: GREEN car / RED pedestrian phases eventually end (`s_eventually`) |
+
+Part B: `pedestrian_light` widened to `[1:0]` to match encoded light states.
 
 ## Files
 
@@ -16,7 +25,7 @@ assignment01/
 ├── traffic_light.v   # DUT
 ├── state_pkg.v       # Light color encoding
 ├── properties.v      # Bound assertions (submit file)
-└── setup.tcl         # JasperGold flow (uncomment properties.v analyze when done)
+└── setup.tcl         # JasperGold flow
 ```
 
 ## Build / run
@@ -24,5 +33,3 @@ assignment01/
 ```tcl
 jaspergold -tcl setup.tcl
 ```
-
-Uncomment `analyze -sv09 properties.v` in `setup.tcl` once P2–P12 are filled in.
