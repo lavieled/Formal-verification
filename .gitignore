@@ -1,0 +1,37 @@
+# Jasper / formal tool output
+work/
+.jasper/
+*.log
+transcript
+
+# Build artifacts
+*.o
+*.so
+*.exe
+
+# Submission packaging
+*.zip
+submitters.txt
+submitters.txt.example
+
+# Test benches (source + README only)
+*_tb.sv
+*_tb.v
+test*.v
+
+# Scripts / automation
+*.py
+*.sh
+*.ps1
+
+# Local env / caches
+.venv/
+__pycache__/
+.env
+.env.*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
